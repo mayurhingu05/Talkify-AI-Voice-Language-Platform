@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 18% 4%;
+    --foreground: 230 40% 97%;
+    --card: 220 16% 7%;
+    --card-foreground: 230 40% 97%;
+    --popover: 220 16% 7%;
+    --popover-foreground: 230 40% 97%;
+    --primary: 197 100% 58%;
+    --primary-foreground: 220 18% 4%;
+    --secondary: 220 14% 12%;
+    --secondary-foreground: 230 40% 97%;
+    --muted: 220 14% 15%;
+    --muted-foreground: 225 14% 68%;
+    --accent: 197 100% 58%;
+    --accent-foreground: 220 18% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 14% 18%;
+    --input: 220 14% 15%;
+    --ring: 197 100% 58%;
+    --radius: 1rem;
+    
+    /* Custom Colors */
+    --cyan: #29BFFF;
+    --blue: #4F8CFF;
+    --teal: #2EE8A0;
+    --violet: #B56CFF;
+    --amber: #FFB629;
+    
+    /* Glass Effect */
+    --glass-bg: rgba(18, 21, 28, 0.7);
+    --glass-border: rgba(244, 246, 255, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#0B0D10] text-white antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  
+  code, pre, .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Glass Card */
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  
+  /* Neon Glows */
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(41, 191, 255, 0.3);
+  }
+  
+  .glow-violet {
+    box-shadow: 0 0 20px rgba(181, 108, 255, 0.3);
+  }
+  
+  /* Gradient Backgrounds */
+  .gradient-hero {
+    background: linear-gradient(135deg, #0B0D10 0%, #1A1D26 50%, #1a1025 100%);
+  }
+  
+  .gradient-voice {
+    background: linear-gradient(135deg, #0B0D10 0%, #0F1A2E 50%, #0a1a30 100%);
+  }
+  
+  .gradient-translation {
+    background: linear-gradient(135deg, #0B0D10 0%, #0D1F1C 50%, #0a2520 100%);
+  }
+  
+  .gradient-learning {
+    background: linear-gradient(135deg, #0B0D10 0%, #1F152E 50%, #251535 100%);
+  }
+  
+  .gradient-gamification {
+    background: linear-gradient(135deg, #0B0D10 0%, #2A1A10 50%, #301a10 100%);
+  }
+  
+  /* Typography */
+  .heading-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  
+  .heading-section {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    background: linear-gradient(135deg, #29BFFF 0%, #4F8CFF 100%);
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(41, 191, 255, 0.35);
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+  
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Noise Overlay */
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+/* Animation utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(41, 191, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(41, 191, 255, 0.5);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
